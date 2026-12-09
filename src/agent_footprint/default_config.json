@@ -27,7 +27,7 @@
     "copilot": {"enabled": true, "path": null}
   },
 
-  "_launch_help": "What `agent-footprint open` (run by the session-start hooks from `agent-footprint setup`) does. terminal: auto, or one of tmux, zellij, kitty, wezterm, terminator, iterm2, windows-terminal, gnome-terminal, konsole, apple-terminal, none. fallback when no terminal can be used: browser (start the dashboard and open it once) or none.",
+  "_launch_help": "What `agent-footprint open` (run by the session-start hooks from `agent-footprint setup`) does. terminal: auto, or one of tmux, zellij, kitty, wezterm, terminator, iterm2, windows-terminal, gnome-terminal, ptyxis, konsole, apple-terminal, none. fallback when no terminal can be used: browser (start the dashboard and open it once) or none.",
   "launch": {"terminal": "auto", "fallback": "browser", "split_percent": 40},
 
   "_compare_help": "Also compare with one country's per-person average: an ISO 3166 alpha-3 code such as \"NLD\", \"DEU\" or \"USA\" (null = world only).",

@@ -13,10 +13,13 @@ runs `agent-footprint open`, which opens the terminal view next to the agent:
 | Terminal | What opens |
 |---|---|
 | tmux, zellij, Terminator, kitty¹, WezTerm, iTerm2, Windows Terminal (native or WSL) | a split pane |
-| GNOME Terminal, Konsole, macOS Terminal | a new tab or window |
+| GNOME Terminal, Ptyxis, Konsole, macOS Terminal | a new tab or window |
 | anything else (e.g. an IDE's terminal) | the browser dashboard, started once; it stops by itself 15 minutes after its last browser tab closes |
 
 ¹ kitty needs `allow_remote_control yes` in `kitty.conf`.
+
+Ptyxis adds the tab to its shared instance. A window started with `ptyxis -s` (standalone) can't
+be reached from outside, so the view opens in a new window instead.
 
 Inside an IDE (VS Code, JetBrains), including an agent extension's hooks, the browser dashboard
 opens: the terminal the IDE was started from isn't the one you're working in. tmux started in the
