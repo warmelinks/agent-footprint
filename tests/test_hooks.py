@@ -325,7 +325,13 @@ class LaunchTest(Env):
         self.assertEqual(launch.detect_terminal({"TMUX": "/tmp/x", "KITTY_WINDOW_ID": "1"}), "tmux")
         self.assertEqual(launch.detect_terminal({"WEZTERM_PANE": "0"}), "wezterm")
         self.assertEqual(launch.detect_terminal({"TERM_PROGRAM": "Apple_Terminal"}), "apple-terminal")
+        self.assertEqual(launch.detect_terminal({"PTYXIS_VERSION": "50.1"}), "ptyxis")
+        self.assertEqual(launch.detect_terminal({"PTYXIS_VERSION": "50.1", "TMUX": "/tmp/x"}), "tmux")
         self.assertIsNone(launch.detect_terminal({"TERM_PROGRAM": "vscode"}))
+
+    def test_ptyxis_opens_a_tab(self):
+        argv = launch.TERMINALS["ptyxis"][1](["/opt/bin/agent-footprint", "watch"], 40)
+        self.assertEqual(argv, ["ptyxis", "--tab", "--", "/opt/bin/agent-footprint", "watch"])
 
     def test_opens_split_once_and_learns_custom_locations(self):
         transcript = os.path.join(self.dir, "claude-work", "projects", "-home-me-app", "abc.jsonl")
@@ -349,7 +355,8 @@ class LaunchTest(Env):
         cfg = config.load_config()
         env = {k: v for k, v in os.environ.items() if k not in ("TMUX", "ZELLIJ", "TERMINATOR_UUID", "KITTY_WINDOW_ID",
                                                                  "WEZTERM_PANE", "ITERM_SESSION_ID", "WT_SESSION",
-                                                                 "GNOME_TERMINAL_SCREEN", "KONSOLE_VERSION", "TERM_PROGRAM")}
+                                                                 "GNOME_TERMINAL_SCREEN", "PTYXIS_VERSION", "KONSOLE_VERSION",
+                                                                 "TERM_PROGRAM")}
         with mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch("agent_footprint.launch.open_browser", return_value="started the dashboard") as browser:
             self.assertEqual(launch.open_view(cfg)[-1], "started the dashboard")

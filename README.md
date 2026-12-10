@@ -79,6 +79,7 @@ responses (session titles are opt-in).
 |---|---|:-:|
 | Terminator | split pane | ✅ |
 | tmux, zellij, kitty², WezTerm, iTerm2, Windows Terminal | split pane | 🧪 |
+| Ptyxis | new tab | ✅ |
 | GNOME Terminal, Konsole, macOS Terminal | new tab or window | 🧪 |
 | IDE terminals and anything else | browser dashboard | ✅ |
 

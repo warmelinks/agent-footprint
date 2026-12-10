@@ -211,6 +211,8 @@ TERMINALS = {
                 lambda c, pct: ["konsole", "--new-tab", "-e"] + c, False),
     "gnome-terminal": (lambda e: e.get("GNOME_TERMINAL_SCREEN") or e.get("GNOME_TERMINAL_SERVICE"),
                        lambda c, pct: ["gnome-terminal", "--tab", "--"] + c, False),
+    "ptyxis": (lambda e: e.get("PTYXIS_VERSION"),
+               lambda c, pct: ["ptyxis", "--tab", "--"] + c, False),
     "apple-terminal": (lambda e: e.get("TERM_PROGRAM") == "Apple_Terminal",
                        lambda c, pct: _osascript('tell application "Terminal" to do script %s'
                                                  % _applescript_str(shlex.join(c))), False),
