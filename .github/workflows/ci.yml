@@ -1,5 +1,6 @@
-# Tests on every push to master and every pull request, on Linux, Windows and macOS with the oldest
-# and newest supported Python. Weekly, it also tests against the newest EcoLogits release, even one
+# Tests on every push to master and every pull request, on Linux and Windows with the oldest and
+# newest supported Python, and on macOS with the newest only: hosted macOS runners are scarce, and a
+# second macOS job often waited out its queue and was cancelled, failing ci-ok. Weekly, it also tests against the newest EcoLogits release, even one
 # outside the range in pyproject.toml, so a breaking release shows up before users meet it.
 name: ci
 
@@ -19,8 +20,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.14"]
+        include:
+          - os: macos-latest
+            python: "3.14"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
